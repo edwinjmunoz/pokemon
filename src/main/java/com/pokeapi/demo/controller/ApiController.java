@@ -3,7 +3,6 @@ package com.pokeapi.demo.controller;
 
 import com.pokeapi.demo.model.dto.DetailDTO;
 import com.pokeapi.demo.model.dto.ItemDTO;
-import com.pokeapi.demo.model.dto.QueryDetailResponse;
 import com.pokeapi.demo.service.PokeApiService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -39,9 +38,22 @@ public class ApiController {
 
     @GetMapping(value = "/{id}",
             produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<DetailDTO> getDetalle(@PathVariable int id) throws Exception{
+    public ResponseEntity<DetailDTO> getById(@PathVariable int id) throws Exception{
         try {
             DetailDTO result = pokeApiService.getById(id);
+
+            return ResponseEntity.ok(result);
+        }catch (Exception ex) {
+            log.error(ex.getMessage(), ex);
+            throw new Exception(ex.getMessage(),ex);
+        }
+    }
+
+    @GetMapping(value = "/name/{name}",
+            produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<DetailDTO> getByName(@PathVariable String name) throws Exception{
+        try {
+            DetailDTO result = pokeApiService.getByName(name);
 
             return ResponseEntity.ok(result);
         }catch (Exception ex) {

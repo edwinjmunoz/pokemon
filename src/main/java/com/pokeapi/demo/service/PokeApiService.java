@@ -10,4 +10,6 @@ public interface PokeApiService {
     List<ItemDTO> getAll();
     DetailDTO getById(int id);
 
+    DetailDTO getByName(String name);
+
 }

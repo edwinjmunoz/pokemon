@@ -26,7 +26,4 @@ public class DetailDTO {
 
     @JsonProperty("abilities")
     private List<String> abilities;
-
-
-
 }

@@ -18,7 +18,6 @@ import java.util.List;
 public class PokeApiServiceImpl implements PokeApiService {
 
     private String  apiUrl= "https://pokeapi.co/api/v2/pokemon/?offset=0&limit=400";
-
     private String  apiUrlDetail= "https://pokeapi.co/api/v2/pokemon/";
 
     private final ObjectMapper objectMapper;

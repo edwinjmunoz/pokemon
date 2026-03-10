@@ -46,7 +46,6 @@ public class PokeApiServiceImpl implements PokeApiService {
                 }
                 Thread.sleep(2000);
            }
-            log.info("getAll result: {}", result);
 
         }catch(Exception ex){
             log.error(ex.getMessage(),ex);
@@ -63,24 +62,7 @@ public class PokeApiServiceImpl implements PokeApiService {
 
             if(response.getStatusCode().is2xxSuccessful()){
                 QueryDetailResponse data = response.getBody();
-                result = new DetailDTO();
-                result.setName(data.getName());
-                List<String> types = new ArrayList<>();
-                for(TypeDTO type : data.getTypes()){
-                    if(type.getType()!=null ) {
-                        types.add(type.getType().getName());
-                    }
-                }
-                result.setTypes(types);
-                result.setWeight(data.getWeight());
-                result.setHeight(data.getHeight());
-                List<String> abilities = new ArrayList<>();
-                for(AbilityDTO abilityDTO : data.getAbilities()){
-                    if(abilityDTO.getAbility()!=null ) {
-                        abilities.add(abilityDTO.getAbility().getName());
-                    }
-                }
-                result.setAbilities(abilities);
+                result = parseData(data);
             }
         }catch(Exception ex){
             log.error(ex.getMessage(),ex);
@@ -97,26 +79,38 @@ public class PokeApiServiceImpl implements PokeApiService {
 
             if(response.getStatusCode().is2xxSuccessful()){
                 QueryDetailResponse data = response.getBody();
-                result = new DetailDTO();
-                result.setName(data.getName());
-                List<String> types = new ArrayList<>();
-                for(TypeDTO type : data.getTypes()){
-                    if(type.getType()!=null ) {
-                        types.add(type.getType().getName());
-                    }
-                }
-                result.setTypes(types);
-                result.setWeight(data.getWeight());
-                result.setHeight(data.getHeight());
-                List<String> abilities = new ArrayList<>();
-                for(AbilityDTO abilityDTO : data.getAbilities()){
-                    if(abilityDTO.getAbility()!=null ) {
-                        abilities.add(abilityDTO.getAbility().getName());
-                    }
-                }
-                result.setAbilities(abilities);
+                result = parseData(data);
             }
         }catch(Exception ex){
+            log.error(ex.getMessage(),ex);
+        }
+        return result;
+    }
+
+
+    private DetailDTO parseData (QueryDetailResponse data) {
+        DetailDTO result =null;
+        try {
+            result = new DetailDTO();
+            result.setName(data.getName());
+            List<String> types = new ArrayList<>();
+            for (TypeDTO type : data.getTypes()) {
+                if (type.getType() != null) {
+                    types.add(type.getType().getName());
+                }
+            }
+            result.setTypes(types);
+            result.setWeight(data.getWeight());
+            result.setHeight(data.getHeight());
+            List<String> abilities = new ArrayList<>();
+            for (AbilityDTO abilityDTO : data.getAbilities()) {
+                if (abilityDTO.getAbility() != null) {
+                    abilities.add(abilityDTO.getAbility().getName());
+                }
+            }
+            result.setAbilities(abilities);
+        }
+        catch(Exception ex){
             log.error(ex.getMessage(),ex);
         }
         return result;
